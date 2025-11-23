@@ -1,0 +1,18 @@
+projection;
+
+define behavior for Z_C_Customer alias Customer
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _Address { create; }
+}
+
+define behavior for Z_C_Address alias Address
+{
+  use update;
+  use delete;
+
+  use association _Customer;
+}

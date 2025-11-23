@@ -1,0 +1,27 @@
+unmanaged implementation in class zbp_i_customer unique;
+
+define behavior for Z_I_Customer alias Customer
+lock master
+//authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  association _Address { create; }
+
+  field ( readonly ) client_uuid;
+  field ( mandatory ) nom;
+}
+
+define behavior for Z_I_Address alias Address
+lock dependent ( client_uuid = client_uuid )
+//authorization dependent ( client_uuid = client_uuid )
+{
+  update;
+  delete;
+
+  association _Customer;
+
+  field ( readonly ) address_uuid, client_uuid;
+}

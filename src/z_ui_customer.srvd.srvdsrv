@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Customer'
+define service Z_UI_CUSTOMER {
+  expose Z_I_Customer as Customer;
+  expose Z_I_Address as Address;
+}
